@@ -1,0 +1,390 @@
+MR SOFTWARE DOCUMENTATION
+(DETAILED VERSION)
+Pharmaceutical Field Force Automation System by Naiyo24
+1. Introduction
+The MR Software System is a comprehensive, cloud-based SaaS platform designed
+specifically for pharmaceutical companies to digitally manage and monitor their field
+force operations, including Medical Representatives (MRs) and Area Sales Managers
+(ASMs).
+Traditionally, pharma companies rely heavily on manual reporting, fragmented
+communication, and delayed data analysis. This system eliminates inefficiencies by
+providing real-time visibility, centralized control, and data-driven decision-making
+tools.
+The platform is divided into three interconnected systems:
+• Pharma Company Admin Panel (Web Dashboard)
+• MR & ASM Mobile Application
+• Mother Admin Panel (Controlled by Naiyo24)
+Together, these systems create a fully integrated ecosystem where field data flows
+seamlessly from ground-level execution to top-level management.
+2. System Workflow Overview
+The system operates in a hierarchical and synchronized manner:
+1. Naiyo24 manages and controls the entire ecosystem through the Mother Admin
+Panel
+2. Pharma companies register and operate through their Admin Panels
+3. Field employees (MRs and ASMs) execute operations through the Mobile App
+4. All activities (attendance, doctor visits, orders, networks) are recorded in real-
+time
+5. Data is processed into actionable insights for decision-making
+This ensures transparency, accountability, and operational efficiency across all
+levels.
+3. Pharma Company Admin Panel
+(Detailed Description)
+The Admin Panel acts as the central command center for each pharmaceutical
+company. It allows organizations to manage their workforce, track activities, analyze
+performance, and control business operations.
+Authentication & Company Profile Management
+Pharma companies can securely register and log into the system using a robust
+authentication mechanism. Once authenticated, they can manage their organizational
+profile, including company name, branding elements, address, contact details, and
+subscription information.
+This module ensures that each company operates within its own secure and isolated
+environment, preventing data overlap across organizations.
+MR & ASM Onboarding and Management
+The platform enables companies to onboard Medical Representatives and Area Sales
+Managers digitally. Admins can create user profiles by entering employee details such
+as name, designation, territory, contact information, and reporting hierarchy.
+Each MR can be assigned to an ASM, creating a structured chain of command. Admins
+also have full control to update, deactivate, or remove users as needed.
+This eliminates manual HR dependency and ensures structured workforce
+management.
+Attendance Monitoring System
+The attendance system is designed to ensure authentic field activity tracking. MRs
+and ASMs mark their attendance using face recognition technology, ensuring identity
+verification.
+Once checked in, the system activates background location tracking, capturing the
+employee’s movement throughout the day. Additional features include:
+• Break-in and break-out tracking
+• Late entry detection
+• Automatic attendance logs
+• Real-time monitoring dashboard
+Admins can download detailed attendance reports for payroll processing, compliance,
+and performance evaluation.
+Doctor Call Reporting (DCR) System
+The Doctor Call Reporting module is one of the core components of the system. It
+allows companies to monitor how effectively their field force is interacting with doctors.
+MRs submit detailed reports after each visit, including:
+• Doctor details
+• Visit time and duration
+• Products discussed
+• Feedback received
+• Orders generated (if any)
+Admins can analyze these reports to evaluate coverage, engagement quality, and
+product penetration.
+Visual Aid & Promotional Content Management
+Pharma companies can upload digital promotional materials such as product brochures,
+videos, and presentations. These materials are assigned to specific MRs or regions.
+During doctor visits, MRs can present these visual aids directly through the app,
+ensuring standardized marketing communication.
+Admins can also track which materials are being used and how frequently, enabling
+optimization of marketing strategies.
+Network Management System
+The system allows companies to build and monitor three key networks:
+Doctors Network
+Admins can view and manage all doctors added by MRs. The data can be filtered by
+specialty, region, or activity level.
+Chemist Shops Network
+The platform tracks chemist shops connected by MRs, allowing companies to
+understand retail presence and product distribution.
+Distributor Network
+Distributors form the backbone of the supply chain. Admins can monitor distributor
+relationships, order flows, and supply efficiency.
+All network data can be exported for strategic planning and expansion.
+Notification & Communication System
+The admin panel includes a powerful notification system that allows companies to send
+real-time messages to their field force. These may include:
+• Target updates
+• Urgent announcements
+• Product launch information
+• Performance alerts
+This ensures instant communication without dependency on third-party tools.
+Order & Sales Tracking System
+MRs can place orders during field visits, which are then tracked centrally. Admins can
+monitor:
+• Order volume
+• Conversion rates
+• Region-wise performance
+This module provides direct visibility into sales pipeline and revenue generation.
+Target Management & Performance Analytics
+Admins can assign monthly or quarterly sales targets to MRs and ASMs. The system
+automatically tracks performance against these targets.
+Detailed reports highlight:
+• Achieved targets
+• Pending targets
+• Performance trends
+This helps in performance evaluation and incentive planning.
+Subscription & Billing System
+Pharma companies operate on a subscription model. They can:
+• Pay for software usage via integrated payment gateway
+• View billing history
+• Manage subscription plans
+This ensures uninterrupted service and transparent financial transactions with Naiyo24.
+Naiyo24 Alerts & Updates
+Companies receive direct updates from Naiyo24 regarding:
+• System upgrades
+• Maintenance schedules
+• Policy changes
+Salary Slip Management
+Admins can upload salary slips for individual employees on a monthly or yearly basis.
+These documents are securely stored and accessible to employees via the mobile app.
+Support & Ticketing System
+In case of issues or queries, companies can raise support tickets directly from the
+panel. Each ticket is tracked until resolution, ensuring accountability and timely support.
+Holiday & Leave Management
+Admins can define company-specific holidays and manage leave requests submitted by
+employees. They can approve or reject leaves, maintaining proper workforce availability
+records.
+4. MR & ASM Mobile Application
+(Detailed Description)
+The mobile application is designed for field employees to perform their daily tasks
+efficiently while ensuring real-time data capture.
+Secure Login System
+Users log in using credentials provided by the admin. Authentication ensures that only
+authorized personnel access company data.
+Doctor, Chemist & Distributor Management
+MRs can build and manage their own professional network by adding doctors, chemist
+shops, and distributors. Each entry includes detailed information such as contact
+details, location, and interaction history.
+This creates a personalized and expandable field database.
+Doctor Call Reporting (DCR)
+MRs can schedule visits and submit reports immediately after interactions. They can:
+• Record discussion points
+• Capture doctor feedback
+• Present visual ads
+• Generate orders
+This ensures accurate and timely reporting.
+Order Creation & Sales Conversion
+During visits, MRs can create orders directly within the app. These orders are
+automatically mapped to monthly sales targets, ensuring seamless tracking of revenue
+contribution.
+Performance Dashboard
+Each user has access to a dashboard showing:
+• Monthly targets
+• Achievements
+• Pending goals
+This motivates employees and provides clarity on expectations.
+Smart Attendance & Tracking
+The app includes an advanced attendance system:
+• Face recognition-based login
+• Continuous location tracking
+• Break tracking
+This ensures transparency and eliminates fake reporting.
+Alerts & Notifications
+Users receive real-time updates from both the company and Naiyo24, ensuring they
+stay informed at all times.
+Support System
+Users can raise tickets directly from the app for any issues, ensuring quick resolution.
+Salary Access
+Employees can download their salary slips anytime, improving transparency and
+reducing HR dependency.
+Profile Management
+Users can update personal details and maintain accurate records.
+5. Mother Admin Panel (Naiyo24 Control
+System)
+The Mother Admin Panel acts as the super-admin layer, providing Naiyo24 with
+complete control over the platform.
+Pharma Company Monitoring
+Naiyo24 can monitor all registered companies, including their activity levels, usage
+patterns, and growth.
+Payment & Revenue Monitoring
+All subscription payments are tracked centrally. Naiyo24 can generate reports on
+revenue, pending payments, and active subscriptions.
+Workforce Monitoring Across Companies
+Naiyo24 has visibility into all MRs and ASMs across companies, including their:
+• Attendance
+• Performance
+• Reports
+• Orders
+This ensures platform-wide transparency.
+System Configuration & Control
+Admins can enable or disable features, manage permissions, and control system
+behavior globally.
+Analytics & Insights
+Advanced analytics provide insights into:
+• Market trends
+• Company performance
+• User engagement
+Support Management
+All support tickets raised by companies are managed here. Naiyo24 ensures timely
+resolution and maintains service quality.
+6. Security & Compliance
+The system ensures high-level security through:
+• Role-Based Access Control (RBAC)
+• Encrypted data transmission
+• Secure authentication mechanisms
+• Controlled access to sensitive information
+7. Business Impact
+This system transforms pharma operations by:
+• Increasing field productivity
+• Improving sales visibility
+• Enhancing decision-making
+• Reducing manual workload
+• Strengthening communication
+8. Future Scope
+• AI-based doctor recommendation
+• Predictive sales analytics
+• Route optimization
+• Voice-enabled reporting
+• Offline functionality
+TECHNICAL ARCHITECTURE
+DOCUMENTATION
+1. Overall Tech Stack
+Frontend (Client Side)
+Mobile App (MR & ASM)
+• Framework: Flutter (Dart)
+• State Management: Riverpod
+• Routing: GoRouter
+• Architecture: Feature-based Clean Architecture
+Web Dashboard (Admin Panels)
+• Framework: Flutter Web
+• State Management: Riverpod
+• Routing: GoRouter
+• UI Design: Responsive (Tablet + Desktop optimized)
+Backend (Server Side)
+• Framework: FastAPI (Python)
+• Architecture: Layered + Modular (Service-based)
+• Authentication: JWT-based Auth
+• ORM: SQLAlchemy
+• Validation: Pydantic
+• Async Support: Yes (for high concurrency)
+Database
+• Database: PostgreSQL
+• ORM: SQLAlchemy ORM
+• Migration Tool: Alembic
+• Design Type: Relational (Normalized Schema)
+Infrastructure (Recommended)
+• Hosting: AWS / DigitalOcean / GCP
+• Backend Deployment: Docker + Gunicorn + Uvicorn
+• Database Hosting: Managed PostgreSQL (RDS / Supabase)
+• Storage: AWS S3 (for salary slips, media, ads)
+• Push Notifications: Firebase Cloud Messaging (FCM)
+• Authentication (optional): Firebase Auth / Custom JWT
+3.2 Riverpod State Management
+Use Riverpod for:
+• API state handling
+• Authentication state
+• Form validation
+• Global app state
+Types of Providers:
+• StateProvider → simple UI states
+• FutureProvider → API calls
+• StateNotifierProvider → complex business logic
+3.3 GoRouter Navigation
+Use GoRouter for:
+• Declarative routing
+• Role-based navigation (Admin / MR / ASM)
+• Deep linking
+3.4 API Integration Layer
+Create a centralized API service:
+core/services/api_service.dart
+• Handles:
+o HTTP requests (Dio recommended)
+o Token injection
+o Error handling
+o Retry logic
+3.5 Layered Architecture
+1. Router Layer
+Handles API endpoints
+➡ Example: /auth/login, /attendance/checkin
+2. Service Layer
+Contains business logic
+➡ Example: attendance validation, DCR processing
+3. Repository Layer
+Handles database queries
+➡ Keeps DB logic separate
+3.6 Authentication System
+• JWT-based authentication
+• Role-based access:
+o SUPER_ADMIN (Naiyo24)
+o COMPANY_ADMIN
+o ASM
+o MR
+Flow:
+1. User logs in → receives JWT token
+2. Token sent in headers
+3. Middleware validates token
+4. Role-based access enforced
+3.7 Key API Modules
+Auth Module
+• Login / Logout
+• Token refresh
+• Role validation
+User Management
+• Create MR / ASM
+• Assign hierarchy
+• Profile update
+Attendance Module
+• Check-in / Check-out
+• Face recognition verification (via external API)
+• Location tracking logs
+DCR Module
+• Create doctor call report
+• Attach notes & feedback
+• Link orders
+Order Module
+• Create orders
+• Track status
+• Link to targets
+Network Module
+• Doctors
+• Chemists
+• Distributors
+Notification Module
+• Push notifications (via FCM)
+• In-app notifications
+Payment Module
+• Subscription payments
+• Payment gateway integration (Razorpay / Stripe)
+Ticket Module
+• Raise support tickets
+• Status tracking
+Relationships
+• One Company → Many Users
+• One ASM → Many MRs
+• One MR → Many DCRs
+• One MR → Many Orders
+Data Flow Example
+Example: MR submits DCR
+1. MR fills DCR in app
+2. Flutter sends POST request
+3. FastAPI validates request
+4. Data stored in PostgreSQL
+5. Admin dashboard reflects update instantly
+Push Notification Architecture
+• Backend triggers notification
+• Sent via Firebase Cloud Messaging
+• Delivered to specific user / group
+Security Architecture
+• JWT authentication
+• HTTPS encryption
+• Role-based access
+• Secure file storage (signed URLs)
+• Rate limiting (FastAPI middleware)
+Deployment Strategy
+Backend
+• Dockerized FastAPI app
+• Run with:
+o Gunicorn + Uvicorn workers
+Frontend
+• Flutter Web hosted on:
+o Firebase Hosting / Netlify / S3
+Mobile
+• APK / IPA distribution
+Scalability Strategy
+• Use async FastAPI endpoints
+• PostgreSQL indexing
+• Redis caching (optional)
+• Load balancer (NGINX)
+• Microservices (future upgrade)
+Future Enhancements (Tech
+Perspective)
+• AI recommendation engine (Python ML models)
+• Route optimization using Google Maps API
+• Real-time tracking using WebSockets
+• Offline-first sync (SQLite + background sync)
+Conclusion
+This tech stack is highly scalable, modern, and production-ready:
+• Flutter + Riverpod + GoRouter → clean, maintainable frontend
+• FastAPI → high-performance backend
+• PostgreSQL → robust relational database
+It perfectly fits your MR Software use case with real-time tracking, reporting, and
+SaaS scalability.
