@@ -2,13 +2,60 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../providers/data_providers.dart';
 
-class SendGiftScreen extends StatelessWidget {
+class SendGiftScreen extends ConsumerStatefulWidget {
   const SendGiftScreen({super.key});
 
   @override
+  ConsumerState<SendGiftScreen> createState() => _SendGiftScreenState();
+}
+
+class _SendGiftScreenState extends ConsumerState<SendGiftScreen> {
+  String? _selectedDoctor;
+  DateTime? _selectedDate;
+  String? _selectedOccasion;
+  String? _selectedGiftItem;
+  final TextEditingController _remarksController = TextEditingController();
+
+  final List<String> _occasions = ['Birthday', 'Anniversary', 'Festival', 'Clinic Opening', 'Other'];
+  final List<String> _giftItems = ['Pen Set', 'Coffee Mug', 'Medical Diary', 'Stethoscope', 'Flowers'];
+
+  @override
+  void dispose() {
+    _remarksController.dispose();
+    super.dispose();
+  }
+
+  void _submitForm() {
+    if (_selectedDoctor == null || _selectedDate == null || _selectedOccasion == null || _selectedGiftItem == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Please fill all mandatory fields', style: GoogleFonts.inter()),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+    
+    // Success
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Gift sent successfully!', style: GoogleFonts.inter()),
+        backgroundColor: Colors.green,
+      ),
+    );
+    context.pop();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // Get doctors from provider
+    final doctors = ref.watch(doctorsProvider);
+    final doctorNames = doctors.map((d) => d.name).toSet().toList(); // unique names
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -61,15 +108,19 @@ class SendGiftScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   children: [
-                    _buildFormCard('Select Doctor', LucideIcons.user, isDropdown: true),
+                    _buildDoctorDropdown(doctorNames),
                     const SizedBox(height: 16),
-                    _buildFormCard('Gift Date', LucideIcons.calendar, isDate: true),
+                    _buildDatePicker(),
                     const SizedBox(height: 16),
-                    _buildFormCard('Occasion', LucideIcons.star, isDropdown: true),
+                    _buildDropdown('Occasion', LucideIcons.star, _occasions, _selectedOccasion, (val) {
+                      setState(() => _selectedOccasion = val);
+                    }),
                     const SizedBox(height: 16),
-                    _buildFormCard('Gift Item', LucideIcons.gift, isDropdown: true),
+                    _buildDropdown('Gift Item', LucideIcons.gift, _giftItems, _selectedGiftItem, (val) {
+                      setState(() => _selectedGiftItem = val);
+                    }),
                     const SizedBox(height: 16),
-                    _buildFormCard('Remarks', LucideIcons.messageSquare, isMultiline: true),
+                    _buildRemarksField(),
                   ],
                 ),
               ),
@@ -81,7 +132,7 @@ class SendGiftScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _submitForm,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryLight,
                     shape: RoundedRectangleBorder(
@@ -106,7 +157,7 @@ class SendGiftScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFormCard(String title, IconData icon, {bool isDropdown = false, bool isDate = false, bool isMultiline = false}) {
+  Widget _buildCardBase(String title, IconData icon, Widget child) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -139,42 +190,116 @@ class SendGiftScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: isMultiline ? 12 : 0),
-            height: isMultiline ? 100 : 48,
-            decoration: BoxDecoration(
-              color: AppColors.background,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Row(
-              crossAxisAlignment: isMultiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: isMultiline
-                      ? Text(
-                          'Add any remarks...',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: AppColors.textSecondary,
-                          ),
-                        )
-                      : Text(
-                          isDate ? 'Select Date' : '',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                ),
-                if (isDropdown)
-                  const Icon(LucideIcons.chevronDown, color: AppColors.textSecondary, size: 18),
-                if (isDate)
-                  const Icon(LucideIcons.calendar, color: AppColors.textSecondary, size: 18),
-              ],
-            ),
-          ),
+          child,
         ],
+      ),
+    );
+  }
+
+  Widget _buildDoctorDropdown(List<String> items) {
+    return _buildCardBase(
+      'Select Doctor',
+      LucideIcons.user,
+      DropdownButtonFormField<String>(
+        value: _selectedDoctor,
+        items: items.map((doc) => DropdownMenuItem(value: doc, child: Text(doc))).toList(),
+        onChanged: (val) => setState(() => _selectedDoctor = val),
+        decoration: _inputDecoration('Select Doctor'),
+        style: GoogleFonts.inter(color: AppColors.textPrimary, fontSize: 14),
+      ),
+    );
+  }
+
+  Widget _buildDropdown(String title, IconData icon, List<String> items, String? selectedValue, ValueChanged<String?> onChanged) {
+    return _buildCardBase(
+      title,
+      icon,
+      DropdownButtonFormField<String>(
+        value: selectedValue,
+        items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+        onChanged: onChanged,
+        decoration: _inputDecoration('Select $title'),
+        style: GoogleFonts.inter(color: AppColors.textPrimary, fontSize: 14),
+      ),
+    );
+  }
+
+  Widget _buildDatePicker() {
+    return _buildCardBase(
+      'Gift Date',
+      LucideIcons.calendar,
+      InkWell(
+        onTap: () async {
+          final picked = await showDatePicker(
+            context: context,
+            initialDate: _selectedDate ?? DateTime.now(),
+            firstDate: DateTime(2000),
+            lastDate: DateTime(2100),
+          );
+          if (picked != null) {
+            setState(() => _selectedDate = picked);
+          }
+        },
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: AppColors.background,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                _selectedDate != null ? "${_selectedDate!.day}/${_selectedDate!.month}/${_selectedDate!.year}" : 'Select Date',
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: _selectedDate != null ? AppColors.textPrimary : AppColors.textSecondary,
+                ),
+              ),
+              const Icon(LucideIcons.calendar, color: AppColors.textSecondary, size: 18),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRemarksField() {
+    return _buildCardBase(
+      'Remarks',
+      LucideIcons.messageSquare,
+      TextField(
+        controller: _remarksController,
+        maxLines: 4,
+        decoration: _inputDecoration('Add any remarks...').copyWith(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+        style: GoogleFonts.inter(color: AppColors.textPrimary, fontSize: 14),
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 14),
+      filled: true,
+      fillColor: AppColors.background,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AppColors.border),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AppColors.border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AppColors.primary),
       ),
     );
   }
