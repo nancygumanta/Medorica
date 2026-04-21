@@ -4,6 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../routes/route_names.dart';
 import '../../models/distributor.dart';
 import '../../providers/data_providers.dart';
 
@@ -115,7 +116,11 @@ class DistributorsScreen extends ConsumerWidget {
             separatorBuilder: (context, index) => const SizedBox(height: 16),
             itemBuilder: (context, index) {
               final distributor = distributors[index];
-              return _buildDistributorCard(distributor);
+              return InkWell(
+                onTap: () => context.pushNamed(RouteNames.distributorDetails, extra: distributor),
+                borderRadius: BorderRadius.circular(16),
+                child: _buildDistributorCard(distributor),
+              );
             },
           );
   }

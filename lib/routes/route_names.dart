@@ -7,8 +7,10 @@ class RouteNames {
   static const String dcr = 'dcr';
   static const String myOrders = 'my_orders';
   static const String shops = 'shops';
+  static const String shopDetails = 'shop_details';
   static const String addShop = 'add_shop';
   static const String distributors = 'distributors';
+  static const String distributorDetails = 'distributor_details';
   
   static const String attendance = 'attendance';
   static const String monthPlan = 'month_plan';
@@ -18,6 +20,7 @@ class RouteNames {
   static const String doctorDetails = 'doctor_details';
   static const String createDcr = 'create_dcr';
   static const String createOrder = 'create_order';
+  static const String orderDetails = 'order_details';
   static const String visualAds = 'visual_ads';
   static const String myTeam = 'my_team';
   static const String salarySlip = 'salary_slip';

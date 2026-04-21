@@ -13,15 +13,21 @@ import '../screens/dcr/dcr_list_screen.dart';
 import '../screens/dcr/create_dcr_screen.dart';
 import '../screens/orders/my_orders_screen.dart';
 import '../screens/orders/create_order_screen.dart';
+import '../screens/orders/order_details_screen.dart';
 import '../screens/shops/shops_list_screen.dart';
 import '../screens/shops/add_shop_screen.dart';
+import '../screens/shops/shop_details_screen.dart';
 import '../screens/distributors/distributors_screen.dart';
+import '../screens/distributors/distributor_details_screen.dart';
 import '../screens/planning/monthly_planning_screen.dart';
 import '../screens/gifts/gift_management_screen.dart';
 import '../screens/gifts/send_gift_screen.dart';
 import '../screens/team/my_team_screen.dart';
 import '../screens/attendance/attendance_screen.dart';
 import '../models/doctor.dart';
+import '../models/order.dart';
+import '../models/shop.dart';
+import '../models/distributor.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
@@ -116,6 +122,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: '/shop-details',
+        name: RouteNames.shopDetails,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final shop = state.extra as Shop;
+          return ShopDetailsScreen(shop: shop);
+        },
+      ),
+      GoRoute(
+        path: '/distributor-details',
+        name: RouteNames.distributorDetails,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final distributor = state.extra as Distributor;
+          return DistributorDetailsScreen(distributor: distributor);
+        },
+      ),
+      GoRoute(
         path: '/create-dcr',
         name: RouteNames.createDcr,
         parentNavigatorKey: _rootNavigatorKey,
@@ -126,6 +150,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.createOrder,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const CreateOrderScreen(),
+      ),
+      GoRoute(
+        path: '/order-details',
+        name: RouteNames.orderDetails,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final order = state.extra as Order;
+          return OrderDetailsScreen(order: order);
+        },
       ),
       GoRoute(
         path: '/visual-ads',

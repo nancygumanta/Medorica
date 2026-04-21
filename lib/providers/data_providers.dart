@@ -17,16 +17,78 @@ final doctorsProvider = Provider<List<Doctor>>((ref) {
 
 final shopsProvider = Provider<List<Shop>>((ref) {
   return const [
-    Shop(name: 'Naiyo24 Med Pharma', address: 'Baghajatin', phone: '8910941891', image: 'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=600&q=80'),
-    Shop(name: 'Apollo Pharmacy', address: 'Salt Lake, Sec V', phone: '8001234567', image: 'https://images.unsplash.com/photo-1563213126-a4273aed2016?auto=format&fit=crop&w=600&q=80'),
+    Shop(
+      name: 'Naiyo24 Med Pharma',
+      address: 'Baghajatin',
+      phone: '8910941891',
+      image: 'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=600&q=80',
+      description: 'Naiyo24',
+      email: 'naiyooffice@gmail.com',
+    ),
+    Shop(
+      name: 'Apollo Pharmacy',
+      address: 'Salt Lake, Sec V',
+      phone: '8001234567',
+      image: 'https://images.unsplash.com/photo-1563213126-a4273aed2016?auto=format&fit=crop&w=600&q=80',
+      description: 'Apollo Pharmacy Retail Chain',
+      email: 'apollo@pharmacy.com',
+    ),
   ];
 });
 
 final ordersProvider = Provider<List<Order>>((ref) {
   return const [
-    Order(id: 'MR6289398298-ORD-20260319082511-B12FFD', status: 'APPROVED', shop: '-', dist: '-'),
-    Order(id: 'MR6289398298-ORD-20260319115834-99C8AB', status: 'PENDING', shop: '-', dist: '-'),
-    Order(id: 'MR6289398298-ORD-20260327092001-F1A395', status: 'PENDING', shop: '-', dist: '-'),
+    Order(
+      id: 'MR6289398298-ORD-20260319082511-B12FFD',
+      status: 'APPROVED',
+      shop: '-',
+      dist: '-',
+      shopName: 'Shop Name',
+      shopPhone: 'Shop Phone',
+      shopAddress: 'Shop Address',
+      doctorName: 'Doctor Name',
+      distName: 'Distributor Name',
+      distPhone: 'Distributor Phone',
+      distAddress: 'Distributor Address',
+      deliveryTime: 'Delivery Time',
+      medicines: [
+        Medicine(name: 'Cefirica', qty: 10, pack: 10),
+      ],
+    ),
+    Order(
+      id: 'MR6289398298-ORD-20260319115834-99C8AB',
+      status: 'PENDING',
+      shop: '-',
+      dist: '-',
+      shopName: 'Shop Name',
+      shopPhone: 'Shop Phone',
+      shopAddress: 'Shop Address',
+      doctorName: 'Doctor Name',
+      distName: 'Distributor Name',
+      distPhone: 'Distributor Phone',
+      distAddress: 'Distributor Address',
+      deliveryTime: 'Delivery Time',
+      medicines: [
+        Medicine(name: 'Paracetamol', qty: 5, pack: 10),
+      ],
+    ),
+    Order(
+      id: 'MR6289398298-ORD-20260327092001-F1A395',
+      status: 'PENDING',
+      shop: '-',
+      dist: '-',
+      shopName: 'Shop Name',
+      shopPhone: 'Shop Phone',
+      shopAddress: 'Shop Address',
+      doctorName: 'Doctor Name',
+      distName: 'Distributor Name',
+      distPhone: 'Distributor Phone',
+      distAddress: 'Distributor Address',
+      deliveryTime: 'Delivery Time',
+      medicines: [
+        Medicine(name: 'Amoxicillin', qty: 2, pack: 10),
+      ],
+    ),
   ];
 });
 
@@ -45,7 +107,15 @@ final distributorsProvider = Provider<List<Distributor>>((ref) {
       name: 'Naiyo24 Dev Distributors',
       location: 'Kolkata',
       phone: '6289398298',
-      image: 'https://picsum.photos/400/200',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
+      minOrder: '₹20000',
+      deliveryTime: '2 days',
+      paymentTerms: 'N/A',
+      products: ['CEFIRICA', 'EVOMED'],
+      deliveryTerritories: 'South, North, East, West',
+      about: 'Distributor added by Development team of Naiyo24 for testing purposes',
+      email: 'naiyooffice@gmail.com',
+      bankDetails: 'HDFC Bank • 56654623452452 • Jadavpur • HDFC...',
     ),
   ];
 });

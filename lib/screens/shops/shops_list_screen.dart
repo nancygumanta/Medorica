@@ -4,6 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../routes/route_names.dart';
 import '../../models/shop.dart';
 import '../../providers/data_providers.dart';
 
@@ -186,7 +187,7 @@ class _ShopsListScreenState extends ConsumerState<ShopsListScreen> {
                 const SizedBox(height: 24),
                 Center(
                   child: TextButton.icon(
-                    onPressed: () {},
+                    onPressed: () => context.pushNamed(RouteNames.shopDetails, extra: data),
                     icon: const Icon(LucideIcons.eye, size: 16, color: AppColors.primary),
                     label: Text(
                       'View Details',
